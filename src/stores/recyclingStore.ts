@@ -15,8 +15,7 @@ export const useRecyclingStore = defineStore('recycling', () => {
     credits.value.forEach((item) => map.set(item.userId, (map.get(item.userId) || 0) + item.points));
     return [...map.entries()]
       .map(([name, value]) => ({ name, value, extra: '积分' }))
-      .sort((a, b) => b.value - a.value)
-      .slice(0, 10);
+      .sort((a, b) => b.value - a.value);
   });
 
   const exchangeTrend = computed(() => {

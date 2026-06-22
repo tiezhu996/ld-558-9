@@ -10,7 +10,7 @@
       <div class="dashboard-grid">
         <section class="panel wide"><h2>各区域达标率</h2><RecyclingBarChart :labels="locations" :values="rates" /></section>
         <section class="panel wide"><h2>月度重量趋势</h2><TrendLine :labels="monthLabels" :values="monthValues" /></section>
-        <section class="panel"><h2>TOP10 社区</h2><RankList :items="communityRank" /></section>
+        <section class="panel"><h2>社区排行</h2><RankList :items="communityRank" /></section>
         <section class="panel"><h2>四分类占比</h2><WastePieChart :data="typeShare" /></section>
       </div>
     </section>

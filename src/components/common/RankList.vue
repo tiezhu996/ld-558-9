@@ -1,21 +1,39 @@
 <template>
-  <ol class="rank-list">
-    <li v-for="(item, index) in items" :key="item.name">
-      <span class="index">{{ String(index + 1).padStart(2, '0') }}</span>
-      <span class="name">{{ item.name }}</span>
-      <strong>{{ item.value.toLocaleString('zh-CN') }}</strong>
-      <em v-if="item.extra">{{ item.extra }}</em>
-    </li>
-  </ol>
+  <div class="rank-list-wrapper">
+    <ol class="rank-list">
+      <li v-for="(item, index) in visibleItems" :key="item.name">
+        <span class="index">{{ String(index + 1).padStart(2, '0') }}</span>
+        <span class="name">{{ item.name }}</span>
+        <strong>{{ item.value.toLocaleString('zh-CN') }}</strong>
+        <em v-if="item.extra">{{ item.extra }}</em>
+      </li>
+    </ol>
+    <button v-if="items.length > 10" class="toggle-btn" @click="collapsed = !collapsed">
+      {{ collapsed ? '查看全部' : '收起' }}
+    </button>
+  </div>
 </template>
 
 <script setup lang="ts">
-defineProps<{
+import { computed, ref } from 'vue';
+
+const props = defineProps<{
   items: Array<{ name: string; value: number; extra?: string }>;
 }>();
+
+const collapsed = ref(true);
+
+const visibleItems = computed(() =>
+  collapsed.value ? props.items.slice(0, 10) : props.items
+);
 </script>
 
 <style scoped lang="scss">
+.rank-list-wrapper {
+  display: grid;
+  gap: 0;
+}
+
 .rank-list {
   display: grid;
   gap: 0.52rem;
@@ -55,5 +73,22 @@ em {
   font-style: normal;
   font-size: 0.78rem;
 }
-</style>
 
+.toggle-btn {
+  width: 100%;
+  margin-top: 0.52rem;
+  padding: 0.5rem 0;
+  background: rgba(218, 246, 213, 0.055);
+  border: 1px dashed rgba(125, 216, 125, 0.3);
+  border-radius: 4px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+
+  &:hover {
+    background: rgba(218, 246, 213, 0.1);
+    border-color: rgba(125, 216, 125, 0.5);
+  }
+}
+</style>
